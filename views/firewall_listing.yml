@@ -1,4 +1,4 @@
-i18n_title: firewall.firewall
+i18n_title: firewall.reporttitle
 js_link: module/firewall/js/firewall
 # not_null_column: globalstate
 table:

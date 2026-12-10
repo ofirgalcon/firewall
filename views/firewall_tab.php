@@ -1,6 +1,6 @@
 <div id="firewall-tab"></div>
 
-<h2><span data-i18n="firewall.firewall"></span></h2>
+<h2 data-i18n="firewall.firewall"></h2>
 
 <div id="firewall-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
