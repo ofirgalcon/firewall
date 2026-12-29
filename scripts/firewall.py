@@ -11,7 +11,6 @@ import os
 import sys
 import platform
 import re
-import plistlib
 import json
 
 
@@ -30,7 +29,7 @@ def get_firewall_info():
     (output, unused_error) = proc.communicate()
     try:
 
-        plist = plistlib.loads(output)
+        plist = FoundationPlist.readPlistFromString(output)
         # system_profiler xml is an array
         firewall_dict = plist[0]
         items = firewall_dict['_items']
