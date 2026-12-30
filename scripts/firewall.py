@@ -46,19 +46,15 @@ def flatten_firewall_info(array):
             if item == '_items':
                 out = out + flatten_firewall_info(obj['_items'])
             elif item == 'spfirewall_services':
+                services = {}
                 for service in obj[item]:
-                    if obj[item][service] == "spfirewall_allow_all":
-                        obj[item][service] = 1
-                    else:
-                        obj[item][service] = 0
-                firewall['services'] = json.dumps(obj[item])
+                    services[str(service)] = 1 if obj[item][service] == "spfirewall_allow_all" else 0
+                firewall['services'] = json.dumps(services)
             elif item == 'spfirewall_applications':
+                applications = {}
                 for application in obj[item]:
-                    if obj[item][application] == "spfirewall_allow_all":
-                        obj[item][application] = 1
-                    else:
-                        obj[item][application] = 0
-                firewall['applications'] = json.dumps(obj[item])
+                    applications[str(application)] = 1 if obj[item][application] == "spfirewall_allow_all" else 0
+                firewall['applications'] = json.dumps(applications)
 
             # Collect this for the macOS 15+ firewall function
             elif item == 'spfirewall_loggingenabled':
